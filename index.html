@@ -744,7 +744,7 @@
 </div>
 
 <div class="hero">
-    <div class="hero-badge">⚡ OFERTA MUNDIAL 2026 ⚡</div>
+    <div class="hero-badge">⚡ OFERTA EXCLUSIVA 2026 ⚡</div>
     <h1>iPhone 17 · 16 · 15 · 14</h1>
     <p style="margin-top: 6px;">20% OFF pagando con Nequi / BRE-B o Tarjeta + Regalo exclusivo</p>
 </div>
@@ -898,8 +898,8 @@
         function clearCart(){ cart=[]; saveCart(); }
         function getCartTotal(){ return cart.reduce((a,i)=> a + (i.price*i.quantity),0); }
 
-        // GIFTS
-        const gifts = ["Álbum Panini con fichas", "Camisa Selección Colombia autografiada", "Balón oficial del mundial"];
+        // GIFTS - actualizados
+        const gifts = ["🎧 Audífonos Bluetooth", "⌚ Smartwatch inteligente", "🔊 Parlante Bluetooth portátil"];
         const giftContainer = document.getElementById('giftOptionsContainer');
         giftContainer.innerHTML = gifts.map(g => `<div class="gift-option" data-gift="${g}"><i class="fas fa-gift fa-2x"></i> <span>${g}</span></div>`).join('');
         document.querySelectorAll('.gift-option').forEach(opt=>opt.addEventListener('click',function(){ document.querySelectorAll('.gift-option').forEach(o=>o.classList.remove('selected')); this.classList.add('selected'); selectedGift=this.dataset.gift; }));
