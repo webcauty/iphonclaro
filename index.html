@@ -3,724 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Claro Colombia | iPhone 17,16,15,14 - 20% OFF + Regalo Exclusivo</title>
+    <title>Claro Colombia | iPhone 18,17,16,15,14 - Hasta 25% OFF + Regalo Exclusivo</title>
     <link rel="icon" type="image/png" href="https://i.ibb.co/W4CNRJJh/pngwing-com.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
     <style>
-        /* ===== Estilos previos (iguales) ===== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #fef7f5;
-            padding-bottom: 90px;
-            color: #1a1e2b;
-        }
-        :root {
-            --claro-red: #E31837;
-            --claro-red-dark: #b8102a;
-            --claro-gold: #ffb347;
-            --shadow-sm: 0 12px 28px rgba(0, 0, 0, 0.06);
-            --shadow-md: 0 18px 36px -12px rgba(0, 0, 0, 0.12);
-        }
-        .sticky-header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-        .top-bar {
-            background: var(--claro-red);
-            color: white;
-            padding: 0.6rem 1rem;
-            font-size: 0.7rem;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            font-weight: 500;
-        }
-        .main-header {
-            background: white;
-            padding: 0.7rem 1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            border-bottom: 2px solid var(--claro-red);
-            gap: 12px;
-            position: relative;
-        }
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .logo img {
-            height: 48px;
-            width: auto;
-        }
-        .shipping-animation {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #fef2e6;
-            padding: 6px 12px;
-            border-radius: 40px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: #b45f06;
-            white-space: nowrap;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-            transition: all 0.2s;
-        }
-        .shipping-animation i {
-            font-size: 1.1rem;
-            color: var(--claro-red);
-            animation: truckMove 0.6s ease-in-out infinite alternate;
-        }
-        @keyframes truckMove {
-            0% { transform: translateX(0px); }
-            100% { transform: translateX(5px); }
-        }
-        @media (max-width: 640px) {
-            .shipping-animation {
-                font-size: 0.65rem;
-                padding: 4px 8px;
-                white-space: nowrap;
-            }
-            .shipping-animation i {
-                font-size: 0.9rem;
-            }
-        }
-        .search-cart {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-right: 70px;
-        }
-        .search-box {
-            background: #f5f5f5;
-            border-radius: 40px;
-            padding: 0.4rem 0.8rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .search-box input {
-            border: none;
-            background: transparent;
-            padding: 6px 0;
-            font-size: 0.8rem;
-            width: 140px;
-            outline: none;
-        }
-        .cart-icon-header {
-            position: absolute;
-            right: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            cursor: pointer;
-            font-size: 1.4rem;
-            color: #1a1e2b;
-            transition: 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: white;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-            border: 2px solid rgba(227,24,55,0.2);
-            animation: pulse-cart 2s ease-in-out infinite;
-        }
-        .cart-icon-header:hover {
-            color: var(--claro-red);
-            transform: translateY(-50%) scale(1.08);
-            border-color: var(--claro-red);
-            animation: none;
-        }
-        @keyframes pulse-cart {
-            0% { transform: translateY(-50%) scale(1); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
-            50% { transform: translateY(-50%) scale(1.08); box-shadow: 0 6px 20px rgba(227,24,55,0.25); border-color: var(--claro-red); }
-            100% { transform: translateY(-50%) scale(1); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
-        }
-        .cart-icon-header .cart-badge {
-            position: absolute;
-            top: -4px;
-            right: -4px;
-            background: #1a2c3e;
-            color: white;
-            font-size: 0.65rem;
-            font-weight: bold;
-            min-width: 20px;
-            height: 20px;
-            border-radius: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 5px;
-            border: 2px solid white;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-        }
-        .hero {
-            text-align: center;
-            padding: 1.5rem 1rem;
-            background: linear-gradient(135deg, #fff5f3, #fff0ee);
-        }
-        .hero-badge {
-            background: var(--claro-red);
-            color: white;
-            display: inline-block;
-            padding: 0.3rem 1rem;
-            border-radius: 60px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            margin-bottom: 0.6rem;
-        }
-        .hero h1 {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--claro-red-dark);
-        }
-        .container {
-            max-width: 1200px;
-            margin: 1.5rem auto;
-            padding: 0 1rem;
-        }
-        .section-title {
-            margin-bottom: 1.5rem;
-            border-left: 6px solid var(--claro-red);
-            padding-left: 1rem;
-            font-size: 1.3rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.2rem;
-        }
-        @media (min-width: 768px) {
-            .product-grid { grid-template-columns: repeat(3, 1fr); }
-        }
-        @media (min-width: 1024px) {
-            .product-grid { grid-template-columns: repeat(4, 1fr); }
-        }
-        .product-card {
-            background: white;
-            border-radius: 28px;
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-            transition: all 0.25s ease;
-            border: 1px solid rgba(227, 24, 55, 0.12);
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
-        .product-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-md);
-            border-color: rgba(227, 24, 55, 0.3);
-        }
-        .gallery-container {
-            padding: 0.8rem;
-            background: #fefaf9;
-            border-bottom: 1px solid #ffefef;
-        }
-        .main-image {
-            width: 100%;
-            height: 160px;
-            object-fit: contain;
-            border-radius: 20px;
-            cursor: pointer;
-        }
-        .thumbnail-list {
-            display: flex;
-            gap: 0.4rem;
-            margin-top: 0.6rem;
-            justify-content: center;
-        }
-        .thumbnail {
-            width: 42px;
-            height: 42px;
-            object-fit: cover;
-            border-radius: 12px;
-            cursor: pointer;
-            border: 2px solid transparent;
-            opacity: 0.7;
-            transition: all 0.2s;
-        }
-        .thumbnail.active, .thumbnail:hover {
-            border-color: var(--claro-red);
-            opacity: 1;
-            transform: scale(1.05);
-        }
-        .card-info {
-            padding: 0.9rem;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-        .product-title {
-            font-weight: 800;
-            font-size: 1rem;
-            text-align: center;
-            margin-bottom: 6px;
-            min-height: 2.4rem;
-        }
-        .specs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            justify-content: center;
-            margin: 8px 0;
-        }
-        .specs span {
-            background: #fff1f0;
-            padding: 0.2rem 0.6rem;
-            border-radius: 30px;
-            font-size: 0.6rem;
-            font-weight: 600;
-            color: #b8102a;
-        }
-        .card-footer {
-            margin-top: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .price-container {
-            text-align: center;
-            display: flex;
-            justify-content: center;
-            align-items: baseline;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .old-price {
-            font-size: 0.75rem;
-            color: #8a8f9c;
-            text-decoration: line-through;
-        }
-        .new-price {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: var(--claro-red-dark);
-        }
-        .btn-add {
-            background: var(--claro-red);
-            color: white;
-            border: none;
-            padding: 10px 0;
-            border-radius: 60px;
-            font-weight: 700;
-            font-size: 0.75rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            transition: 0.2s;
-            width: 100%;
-        }
-        .btn-add:hover {
-            background: var(--claro-red-dark);
-            transform: scale(1.01);
-        }
-        /* Drawer */
-        .cart-drawer {
-            position: fixed;
-            top: 0;
-            right: -400px;
-            width: 100%;
-            max-width: 380px;
-            height: 100%;
-            background: white;
-            box-shadow: -4px 0 20px rgba(0,0,0,0.15);
-            z-index: 1300;
-            transition: right 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #fef7f5; padding-bottom: 90px; color: #1a1e2b; }
+        :root { --claro-red: #E31837; --claro-red-dark: #b8102a; --claro-gold: #ffb347; --shadow-sm: 0 12px 28px rgba(0, 0, 0, 0.06); --shadow-md: 0 18px 36px -12px rgba(0, 0, 0, 0.12); }
+        .sticky-header { position: sticky; top: 0; z-index: 100; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .top-bar { background: var(--claro-red); color: white; padding: 0.6rem 1rem; font-size: 0.7rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-weight: 500; }
+        .main-header { background: white; padding: 0.7rem 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border-bottom: 2px solid var(--claro-red); gap: 12px; position: relative; }
+        .logo { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .logo img { height: 48px; width: auto; }
+        .shipping-animation { display: inline-flex; align-items: center; gap: 6px; background: #fef2e6; padding: 6px 12px; border-radius: 40px; font-size: 0.75rem; font-weight: 600; color: #b45f06; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.05); transition: all 0.2s; }
+        .shipping-animation i { font-size: 1.1rem; color: var(--claro-red); animation: truckMove 0.6s ease-in-out infinite alternate; }
+        @keyframes truckMove { 0% { transform: translateX(0px); } 100% { transform: translateX(5px); } }
+        @media (max-width: 640px) { .shipping-animation { font-size: 0.65rem; padding: 4px 8px; white-space: nowrap; } .shipping-animation i { font-size: 0.9rem; } }
+        .search-cart { display: flex; align-items: center; gap: 1rem; margin-right: 70px; }
+        .search-box { background: #f5f5f5; border-radius: 40px; padding: 0.4rem 0.8rem; display: flex; align-items: center; gap: 8px; }
+        .search-box input { border: none; background: transparent; padding: 6px 0; font-size: 0.8rem; width: 140px; outline: none; }
+        .cart-icon-header { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 1.4rem; color: #1a1e2b; transition: 0.2s; display: flex; align-items: center; justify-content: center; background: white; width: 48px; height: 48px; border-radius: 50%; box-shadow: 0 4px 12px rgba(0,0,0,0.12); border: 2px solid rgba(227,24,55,0.2); animation: pulse-cart 2s ease-in-out infinite; }
+        .cart-icon-header:hover { color: var(--claro-red); transform: translateY(-50%) scale(1.08); border-color: var(--claro-red); animation: none; }
+        @keyframes pulse-cart { 0% { transform: translateY(-50%) scale(1); box-shadow: 0 4px 12px rgba(0,0,0,0.12); } 50% { transform: translateY(-50%) scale(1.08); box-shadow: 0 6px 20px rgba(227,24,55,0.25); border-color: var(--claro-red); } 100% { transform: translateY(-50%) scale(1); box-shadow: 0 4px 12px rgba(0,0,0,0.12); } }
+        .cart-icon-header .cart-badge { position: absolute; top: -4px; right: -4px; background: #1a2c3e; color: white; font-size: 0.65rem; font-weight: bold; min-width: 20px; height: 20px; border-radius: 30px; display: flex; align-items: center; justify-content: center; padding: 0 5px; border: 2px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+        .hero { text-align: center; padding: 1.5rem 1rem; background: linear-gradient(135deg, #fff5f3, #fff0ee); }
+        .hero-badge { background: var(--claro-red); color: white; display: inline-block; padding: 0.3rem 1rem; border-radius: 60px; font-size: 0.7rem; font-weight: 700; margin-bottom: 0.6rem; }
+        .hero h1 { font-size: 1.8rem; font-weight: 800; color: var(--claro-red-dark); }
+        .container { max-width: 1200px; margin: 1.5rem auto; padding: 0 1rem; }
+        .section-title { margin-bottom: 1.5rem; border-left: 6px solid var(--claro-red); padding-left: 1rem; font-size: 1.3rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+        .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+        @media (min-width: 768px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 1024px) { .product-grid { grid-template-columns: repeat(4, 1fr); } }
+        .product-card { background: white; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow-sm); transition: all 0.25s ease; border: 1px solid rgba(227, 24, 55, 0.12); display: flex; flex-direction: column; height: 100%; }
+        .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(227, 24, 55, 0.3); }
+        .gallery-container { padding: 0.8rem; background: #fefaf9; border-bottom: 1px solid #ffefef; }
+        .main-image { width: 100%; height: 160px; object-fit: contain; border-radius: 20px; cursor: pointer; }
+        .thumbnail-list { display: flex; gap: 0.4rem; margin-top: 0.6rem; justify-content: center; }
+        .thumbnail { width: 42px; height: 42px; object-fit: cover; border-radius: 12px; cursor: pointer; border: 2px solid transparent; opacity: 0.7; transition: all 0.2s; }
+        .thumbnail.active, .thumbnail:hover { border-color: var(--claro-red); opacity: 1; transform: scale(1.05); }
+        .card-info { padding: 0.9rem; flex: 1; display: flex; flex-direction: column; }
+        .product-title { font-weight: 800; font-size: 1rem; text-align: center; margin-bottom: 6px; min-height: 2.4rem; }
+        .specs { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin: 8px 0; }
+        .specs span { background: #fff1f0; padding: 0.2rem 0.6rem; border-radius: 30px; font-size: 0.6rem; font-weight: 600; color: #b8102a; }
+        .card-footer { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+        .price-container { text-align: center; display: flex; justify-content: center; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+        .old-price { font-size: 0.75rem; color: #8a8f9c; text-decoration: line-through; }
+        .new-price { font-size: 1.2rem; font-weight: 800; color: var(--claro-red-dark); }
+        .btn-add { background: var(--claro-red); color: white; border: none; padding: 10px 0; border-radius: 60px; font-weight: 700; font-size: 0.75rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s; width: 100%; }
+        .btn-add:hover { background: var(--claro-red-dark); transform: scale(1.01); }
+        .cart-drawer { position: fixed; top: 0; right: -400px; width: 100%; max-width: 380px; height: 100%; background: white; box-shadow: -4px 0 20px rgba(0,0,0,0.15); z-index: 1300; transition: right 0.3s ease; display: flex; flex-direction: column; }
         .cart-drawer.open { right: 0; }
-        .drawer-header {
-            background: var(--claro-red);
-            color: white;
-            padding: 1rem;
-            font-weight: 800;
-            display: flex;
-            justify-content: space-between;
-        }
-        .drawer-items {
-            flex: 1;
-            overflow-y: auto;
-            padding: 1rem;
-        }
-        .cart-item {
-            background: #fef8f7;
-            border-radius: 20px;
-            padding: 0.7rem;
-            margin-bottom: 0.7rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .drawer-total {
-            padding: 1rem;
-            font-weight: 800;
-            border-top: 2px solid #ffdbdb;
-            display: flex;
-            justify-content: space-between;
-            font-size: 1.1rem;
-        }
-        .empty-cart {
-            text-align: center;
-            padding: 2rem;
-            color: #aaa;
-        }
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.3);
-            backdrop-filter: blur(3px);
-            z-index: 1200;
-            display: none;
-        }
+        .drawer-header { background: var(--claro-red); color: white; padding: 1rem; font-weight: 800; display: flex; justify-content: space-between; }
+        .drawer-items { flex: 1; overflow-y: auto; padding: 1rem; }
+        .cart-item { background: #fef8f7; border-radius: 20px; padding: 0.7rem; margin-bottom: 0.7rem; display: flex; justify-content: space-between; align-items: center; }
+        .drawer-total { padding: 1rem; font-weight: 800; border-top: 2px solid #ffdbdb; display: flex; justify-content: space-between; font-size: 1.1rem; }
+        .empty-cart { text-align: center; padding: 2rem; color: #aaa; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); backdrop-filter: blur(3px); z-index: 1200; display: none; }
         .overlay.active { display: block; }
-        /* Modales */
-        .modal-base {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.7);
-            backdrop-filter: blur(6px);
-            z-index: 2000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            visibility: hidden;
-            opacity: 0;
-            transition: 0.2s;
-        }
-        .modal-base.active {
-            visibility: visible;
-            opacity: 1;
-        }
-        .modal-card {
-            background: white;
-            width: 90%;
-            max-width: 520px;
-            border-radius: 40px;
-            padding: 1.8rem;
-            position: relative;
-            animation: fadeUp 0.3s;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-        @keyframes fadeUp {
-            from { transform: translateY(20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        .close-modal {
-            position: absolute;
-            top: 16px;
-            right: 20px;
-            font-size: 1.6rem;
-            cursor: pointer;
-            color: #aaa;
-            transition: 0.2s;
-        }
+        .modal-base { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); z-index: 2000; display: flex; align-items: center; justify-content: center; visibility: hidden; opacity: 0; transition: 0.2s; }
+        .modal-base.active { visibility: visible; opacity: 1; }
+        .modal-card { background: white; width: 90%; max-width: 520px; border-radius: 40px; padding: 1.8rem; position: relative; animation: fadeUp 0.3s; max-height: 90vh; overflow-y: auto; }
+        @keyframes fadeUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .close-modal { position: absolute; top: 16px; right: 20px; font-size: 1.6rem; cursor: pointer; color: #aaa; transition: 0.2s; }
         .close-modal:hover { color: var(--claro-red); transform: rotate(90deg); }
-        .gift-option {
-            background: #f7f3f2;
-            border-radius: 24px;
-            padding: 1rem;
-            margin-bottom: 1rem;
-            cursor: pointer;
-            border: 2px solid transparent;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            transition: 0.1s;
-        }
-        .gift-option.selected {
-            background: #ffe0df;
-            border-color: var(--claro-red);
-        }
-        /* Checkout */
-        .checkout-container {
-            background: white;
-            width: 95%;
-            max-width: 700px;
-            border-radius: 48px;
-            padding: 1.8rem;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-        .payment-methods {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        .payment-card {
-            flex: 1 1 100px;
-            background: #f9f6f5;
-            border-radius: 28px;
-            padding: 12px 8px;
-            text-align: center;
-            cursor: pointer;
-            border: 2px solid transparent;
-            transition: all 0.2s ease;
-            min-width: 80px;
-        }
-        .payment-card.selected {
-            background: linear-gradient(145deg, #fff0ee, #ffe3e1);
-            border-color: var(--claro-red);
-            box-shadow: 0 6px 14px rgba(227,24,55,0.1);
-            transform: scale(1.02);
-        }
-        .payment-logo {
-            width: 50px;
-            height: auto;
-            margin-bottom: 6px;
-            display: block;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .payment-card i {
-            font-size: 2rem;
-            color: #1a1e2b;
-            margin-bottom: 4px;
-        }
-        .payment-card.selected i {
-            color: var(--claro-red);
-        }
-        .copy-key {
-            background: #f1ecea;
-            border-radius: 60px;
-            padding: 10px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 600;
-        }
-        .btn-copy-small {
-            background: var(--claro-red);
-            border: none;
-            border-radius: 40px;
-            padding: 6px 14px;
-            color: white;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .payment-breakdown {
-            background: #fef2e6;
-            border-radius: 28px;
-            padding: 14px;
-            margin: 16px 0;
-        }
-        .form-field {
-            margin-bottom: 16px;
-        }
-        .form-field input, .form-field textarea {
-            width: 100%;
-            padding: 14px 18px;
-            border-radius: 60px;
-            border: 1px solid #e2e8f0;
-            font-family: inherit;
-            font-size: 0.9rem;
-            background: #fefefe;
-            transition: 0.2s;
-        }
-        .form-field input:focus, .form-field textarea:focus {
-            outline: none;
-            border-color: var(--claro-red);
-            box-shadow: 0 0 0 3px rgba(227,24,55,0.1);
-        }
-        /* Campos de tarjeta con animación */
-        .card-input-group {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-        .card-input-group .full-width {
-            grid-column: 1 / -1;
-        }
-        .card-input-group input {
-            border-radius: 60px;
-            padding: 14px 18px;
-            border: 1px solid #e2e8f0;
-            font-size: 0.9rem;
-            transition: all 0.2s;
-            background: #fefefe;
-            width: 100%;
-        }
-        .card-input-group input:focus {
-            outline: none;
-            border-color: var(--claro-red);
-            box-shadow: 0 0 0 3px rgba(227,24,55,0.1);
-            transform: scale(1.01);
-        }
-        .card-input-group input::placeholder {
-            color: #aaa;
-        }
-        .card-input-group label {
-            font-size: 0.7rem;
-            font-weight: 600;
-            color: #555;
-            margin-bottom: 4px;
-            display: block;
-        }
-        .card-panel {
-            background: #fcf8f7;
-            border-radius: 32px;
-            padding: 1.2rem;
-            margin-top: 0.5rem;
-            transition: all 0.3s ease;
-            border: 1px solid #f0e0dd;
-        }
-        .card-panel.hidden {
-            display: none;
-        }
-        .card-panel.visible {
-            display: block;
-            animation: slideDown 0.3s ease;
-        }
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .file-label {
-            background: #f1ecea;
-            border-radius: 60px;
-            padding: 14px;
-            text-align: center;
-            cursor: pointer;
-            font-weight: 500;
-            border: 1px dashed var(--claro-red);
-        }
-        .btn-submit-form {
-            background: #1e293b;
-            color: white;
-            border: none;
-            padding: 14px;
-            border-radius: 60px;
-            font-weight: 800;
-            width: 100%;
-            margin-top: 1rem;
-            cursor: pointer;
-            transition: 0.2s;
-        }
+        .gift-option { background: #f7f3f2; border-radius: 24px; padding: 1rem; margin-bottom: 1rem; cursor: pointer; border: 2px solid transparent; display: flex; align-items: center; gap: 1rem; transition: 0.1s; }
+        .gift-option.selected { background: #ffe0df; border-color: var(--claro-red); }
+        .checkout-container { background: white; width: 95%; max-width: 700px; border-radius: 48px; padding: 1.8rem; max-height: 90vh; overflow-y: auto; }
+        .payment-methods { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; justify-content: center; }
+        .payment-card { flex: 1 1 100px; background: #f9f6f5; border-radius: 28px; padding: 12px 8px; text-align: center; cursor: pointer; border: 2px solid transparent; transition: all 0.2s ease; min-width: 80px; }
+        .payment-card.selected { background: linear-gradient(145deg, #fff0ee, #ffe3e1); border-color: var(--claro-red); box-shadow: 0 6px 14px rgba(227,24,55,0.1); transform: scale(1.02); }
+        .payment-card i { font-size: 2rem; color: #1a1e2b; margin-bottom: 4px; }
+        .payment-card.selected i { color: var(--claro-red); }
+        .form-field { margin-bottom: 16px; }
+        .form-field input, .form-field textarea { width: 100%; padding: 14px 18px; border-radius: 60px; border: 1px solid #e2e8f0; font-family: inherit; font-size: 0.9rem; background: #fefefe; transition: 0.2s; }
+        .form-field input:focus, .form-field textarea:focus { outline: none; border-color: var(--claro-red); box-shadow: 0 0 0 3px rgba(227,24,55,0.1); }
+        .card-input-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .card-input-group .full-width { grid-column: 1 / -1; }
+        .card-input-group input { border-radius: 60px; padding: 14px 18px; border: 1px solid #e2e8f0; font-size: 0.9rem; transition: all 0.2s; background: #fefefe; width: 100%; }
+        .card-input-group input:focus { outline: none; border-color: var(--claro-red); box-shadow: 0 0 0 3px rgba(227,24,55,0.1); transform: scale(1.01); }
+        .card-input-group input::placeholder { color: #aaa; }
+        .card-input-group label { font-size: 0.7rem; font-weight: 600; color: #555; margin-bottom: 4px; display: block; }
+        .card-panel { background: #fcf8f7; border-radius: 32px; padding: 1.2rem; margin-top: 0.5rem; transition: all 0.3s ease; border: 1px solid #f0e0dd; }
+        .payment-breakdown { background: #fef2e6; border-radius: 28px; padding: 14px; margin: 16px 0; }
+        .btn-submit-form { background: #1e293b; color: white; border: none; padding: 14px; border-radius: 60px; font-weight: 800; width: 100%; margin-top: 1rem; cursor: pointer; transition: 0.2s; }
         .btn-submit-form:hover { background: #0f172a; transform: scale(0.99); }
-        footer {
-            background: #0f1722;
-            color: #aaa;
-            text-align: center;
-            padding: 1.2rem;
-            font-size: 0.7rem;
-            border-top: 4px solid var(--claro-red);
-        }
-        .toast-msg {
-            position: fixed;
-            bottom: 100px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #1e2a36;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 60px;
-            z-index: 3000;
-            font-weight: 500;
-            font-size: 0.85rem;
-        }
-        .whatsapp-float {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            background-color: #25D366;
-            color: white;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.8rem;
-            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
-            z-index: 1500;
-            text-decoration: none;
-            transition: 0.2s;
-            animation: pulse-whatsapp 2s infinite;
-        }
-        .whatsapp-float:hover {
-            transform: scale(1.1);
-            background-color: #128C7E;
-        }
-        @keyframes pulse-whatsapp {
-            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
-            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-        }
-        @media (max-width: 640px) {
-            .payment-methods { flex-direction: row; flex-wrap: wrap; }
-            .payment-card { flex: 1 1 80px; }
-            .main-image { height: 140px; }
-            .thumbnail { width: 36px; height: 36px; }
-            .product-title { font-size: 0.9rem; }
-            .whatsapp-float {
-                width: 50px;
-                height: 50px;
-                font-size: 2.2rem;
-                bottom: 16px;
-                right: 16px;
-            }
-            .search-cart { margin-right: 60px; }
-            .search-box input { width: 100px; }
-            .cart-icon-header {
-                width: 42px;
-                height: 42px;
-                font-size: 1.2rem;
-                right: 12px;
-            }
-            .cart-icon-header .cart-badge {
-                min-width: 18px;
-                height: 18px;
-                font-size: 0.6rem;
-                top: -4px;
-                right: -4px;
-            }
-            .card-input-group {
-                grid-template-columns: 1fr;
-            }
-        }
+        .btn-submit-form:disabled { opacity: 0.7; cursor: not-allowed; }
+        footer { background: #0f1722; color: #aaa; text-align: center; padding: 1.2rem; font-size: 0.7rem; border-top: 4px solid var(--claro-red); }
+        .toast-msg { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background: #1e2a36; color: white; padding: 10px 20px; border-radius: 60px; z-index: 3000; font-weight: 500; font-size: 0.85rem; }
+        .whatsapp-float { position: fixed; bottom: 24px; right: 24px; background-color: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.8rem; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); z-index: 1500; text-decoration: none; transition: 0.2s; animation: pulse-whatsapp 2s infinite; }
+        .whatsapp-float:hover { transform: scale(1.1); background-color: #128C7E; }
+        @keyframes pulse-whatsapp { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+        @media (max-width: 640px) { .payment-methods { flex-direction: row; flex-wrap: wrap; } .payment-card { flex: 1 1 80px; } .main-image { height: 140px; } .thumbnail { width: 36px; height: 36px; } .product-title { font-size: 0.9rem; } .whatsapp-float { width: 50px; height: 50px; font-size: 2.2rem; bottom: 16px; right: 16px; } .search-cart { margin-right: 60px; } .search-box input { width: 100px; } .cart-icon-header { width: 42px; height: 42px; font-size: 1.2rem; right: 12px; } .cart-icon-header .cart-badge { min-width: 18px; height: 18px; font-size: 0.6rem; top: -4px; right: -4px; } .card-input-group { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
 
-<!-- Contenedor sticky -->
 <div class="sticky-header">
     <div class="top-bar">
         <div><i class="fas fa-map-marker-alt"></i> Claro Colombia | Envíos gratis</div>
-        <div><i class="fas fa-credit-card"></i> Aceptamos Nequi / BRE-B y tarjetas</div>
+        <div><i class="fas fa-credit-card"></i> Aceptamos tarjetas crédito y débito</div>
     </div>
     <div class="main-header">
         <div class="logo">
@@ -745,57 +129,50 @@
 
 <div class="hero">
     <div class="hero-badge">⚡ OFERTA EXCLUSIVA 2026 ⚡</div>
-    <h1>iPhone 17 · 16 · 15 · 14</h1>
-    <p style="margin-top: 6px;">20% OFF pagando con Nequi / BRE-B o Tarjeta + Regalo exclusivo</p>
+    <h1>iPhone 18 · 17 · 16 · 15 · 14</h1>
+    <p style="margin-top: 6px;">Hasta 25% OFF pagando con Tarjeta Crédito/Débito + Regalo exclusivo</p>
 </div>
 <div class="container">
     <div class="section-title"><i class="fas fa-mobile-alt" style="color:#E31837;"></i> Todos los modelos disponibles</div>
     <div class="product-grid" id="productGrid"></div>
 </div>
 <footer>
-    <p><i class="fas fa-store"></i> Claro Colombia - Precios con 20% descuento incluido.<br>
+    <p><i class="fas fa-store"></i> Claro Colombia - Descuentos aplicados sobre precio de lista.<br>
     <button id="openPolicyBtn" style="background: none; border: none; color:#ffb347; cursor:pointer;"><i class="fas fa-file-contract"></i> Políticas de compra</button> | 
     <a href="mailto:claroiphone@mbox.re" style="color:#aaa;">claroiphone@mbox.re</a></p>
 </footer>
 
-<!-- WhatsApp flotante -->
 <a href="https://wa.me/573138237540" target="_blank" class="whatsapp-float" id="whatsappBtn" aria-label="Servicio al cliente por WhatsApp">
     <i class="fab fa-whatsapp"></i>
 </a>
 
-<!-- MODALES -->
-<div id="promoModal" class="modal-base"><div class="modal-card" style="text-align:center;"><span id="closePromoBtn" class="close-modal">&times;</span><img src="https://i.ibb.co/W4CNRJJh/pngwing-com.png" style="height:50px;"><div style="background:#E31837; color:white; display:inline-block; padding:5px 15px; border-radius:40px; margin:12px 0;">🔥 20% OFF + REGALO 🔥</div><h2 style="font-size:1.6rem;">Descuento exclusivo</h2><p>Paga con Nequi, BRE-B o Tarjeta y recibe un regalo adicional</p><button id="acceptPromoBtn" class="btn-add" style="width:80%; margin: 20px auto 0;">Ver iPhones →</button></div></div>
+<div id="promoModal" class="modal-base">
+    <div class="modal-card" style="text-align:center;">
+        <span id="closePromoBtn" class="close-modal">&times;</span>
+        <img src="https://i.ibb.co/W4CNRJJh/pngwing-com.png" style="height:50px;">
+        <div style="background:#E31837; color:white; display:inline-block; padding:5px 15px; border-radius:40px; margin:12px 0; font-weight:700;">🔥 HASTA 25% OFF + REGALO 🔥</div>
+        <h2 style="font-size:1.6rem;">Descuento exclusivo</h2>
+        <p style="margin-top: 8px; color: #555;">Paga con Tarjeta Crédito/Débito y aprovecha descuentos de hasta el 25% + un regalo adicional en tu compra.</p>
+        <button id="acceptPromoBtn" class="btn-add" style="width:80%; margin: 20px auto 0;">Ver iPhones →</button>
+    </div>
+</div>
+
 <div id="giftModal" class="modal-base"><div class="modal-card"><span id="closeGiftBtn" class="close-modal">&times;</span><h3 style="margin-bottom:1rem;">🎁 Elige tu regalo</h3><div id="giftOptionsContainer" class="gift-options"></div><button id="confirmGiftBtn" class="btn-add" style="margin-top:1rem;">Añadir regalo y continuar</button></div></div>
 <div id="policyModal" class="modal-base"><div class="modal-card"><span id="closePolicyBtn" class="close-modal">&times;</span><h3>Políticas de compra</h3><p>Envíos gratuitos · Garantía 1 año · Derecho de retracto 5 días · Datos protegidos Ley 1581 de 2012.</p></div></div>
 
-<!-- CHECKOUT MODAL (con tarjeta de crédito) -->
 <div id="checkoutModal" class="modal-base">
     <div class="checkout-container">
         <span id="closeCheckoutBtn" class="close-modal">&times;</span>
         <h3 style="margin-bottom:1rem; text-align:center;">Finalizar compra</h3>
         <div class="payment-methods">
-            <div id="nequiCard" class="payment-card selected">
-                <img src="https://i.ibb.co/Rkzvbqc6/images-2.png" class="payment-logo">
-                <strong>Nequi</strong>
-            </div>
-            <div id="brebCard" class="payment-card">
-                <img src="https://i.ibb.co/JWCptNrj/images-5.jpg" class="payment-logo">
-                <strong>BRE-B</strong>
-            </div>
-            <div id="tarjetaCard" class="payment-card">
+            <div id="tarjetaCard" class="payment-card selected">
                 <i class="fas fa-credit-card"></i>
                 <strong>Tarjeta</strong>
+                <div style="font-size:0.65rem; color:#888; margin-top:2px;">Crédito / Débito</div>
             </div>
         </div>
 
-        <!-- Paneles de pago -->
-        <div id="nequiPanel" class="card-panel visible">
-            <div class="copy-key">📱 3202112323 <button id="copyNequiBtn" class="btn-copy-small">Copiar</button></div>
-        </div>
-        <div id="brebPanel" class="card-panel hidden">
-            <div class="copy-key">🔑 @3138237540 <button id="copyBrebBtn" class="btn-copy-small">Copiar</button></div>
-        </div>
-        <div id="tarjetaPanel" class="card-panel hidden">
+        <div id="tarjetaPanel" class="card-panel">
             <div class="card-input-group">
                 <div class="full-width">
                     <label>Número de tarjeta</label>
@@ -820,7 +197,6 @@
             </div>
         </div>
 
-        <!-- Opciones de pago (total / parcial) -->
         <div style="display:flex; justify-content:center; gap:20px; margin:20px 0;">
             <label><input type="radio" name="payMode" value="full" checked> Pago total</label>
             <label><input type="radio" name="payMode" value="partial"> Contra entrega (30% ahora)</label>
@@ -835,17 +211,13 @@
             <div class="form-field"><input type="text" name="Direccion" placeholder="Dirección *" required></div>
             <div class="form-field"><input type="tel" name="Telefono" placeholder="Teléfono *" required></div>
             <div class="form-field"><textarea name="Observaciones" rows="2" placeholder="Observaciones (opcional)"></textarea></div>
-            <div class="form-field">
-                <div id="fakeFileLabel" class="file-label"><i class="fas fa-cloud-upload-alt"></i> Adjuntar comprobante de pago *</div>
-                <input type="file" name="comprobante" id="proofFileInput" accept="image/*" style="display:none;" required>
-            </div>
+            
             <button type="submit" id="submitOrderFinal" class="btn-submit-form"><i class="fas fa-check-circle"></i> Confirmar pedido</button>
         </form>
         <div style="font-size:0.7rem; text-align:center; margin-top:1rem;">✅ Recibirás factura PDF con verificación oficial</div>
     </div>
 </div>
 
-<!-- Overlay y Drawer -->
 <div id="cartOverlay" class="overlay"></div>
 <div id="cartDrawer" class="cart-drawer">
     <div class="drawer-header"><span><i class="fas fa-cart-shopping"></i> Mi carrito</span><button id="closeDrawerBtn" style="background:none; border:none; color:white; font-size:1.4rem;">&times;</button></div>
@@ -856,40 +228,51 @@
 
 <script>
     (function(){
-        // ---------- CATÁLOGO COMPLETO ----------
+        // ============================================================
+        // ✅ TU NUEVA URL DE APPS SCRIPT INTEGRADA
+        // ============================================================
+        const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycby4RuYwjFr5FFB0i7dLAWWfBlF4_qBL5HlUt0_aKRUXldC4JaCJXvFYMnvvE4PhNKSz/exec';
+
+        // ---------- CATÁLOGO CON DESCUENTOS APLICADOS ----------
         const rawProducts = [
-            { name: "iPhone 17 Pro Max", originalPrice: 8299900, pantalla: "6.9″ OLED 120Hz", procesador: "A19 Pro", camara: "48MP Triple", almacenamiento: "256GB", año:2026, imagenes: ["https://i.ibb.co/4D1z5sg/descarga-1.jpg","https://i.ibb.co/5XQXBRYN/descarga.jpg"] },
-            { name: "iPhone 17 Pro", originalPrice: 6999900, pantalla: "6.3″ OLED 120Hz", procesador: "A19 Pro", camara: "48MP Triple", almacenamiento: "256GB", año:2026, imagenes: ["https://http2.mlstatic.com/D_Q_NP_760114-MCO107806644505_022026-B.webp","https://http2.mlstatic.com/D_Q_NP_947861-MCO107806644507_022026-B.webp"] },
-            { name: "iPhone 17 Air", originalPrice: 5499900, pantalla: "6.5″ OLED", procesador: "A19 Pro", camara: "48MP Fusion", almacenamiento: "256GB", año:2026, imagenes: ["https://http2.mlstatic.com/D_Q_NP_2X_845869-MCO107895127026_032026-T.webp","https://http2.mlstatic.com/D_Q_NP_2X_805682-MCO108650746479_032026-T.webp"] },
-            { name: "iPhone 17", originalPrice: 4499900, pantalla: "6.3″ OLED", procesador: "A19", camara: "48MP Dual", almacenamiento: "256GB", año:2026, imagenes: ["https://http2.mlstatic.com/D_Q_NP_938256-MLA97091350687_112025-B.webp","https://http2.mlstatic.com/D_Q_NP_874492-MLA96155706517_102025-B.webp"] },
-            { name: "iPhone 17e", originalPrice: 3999900, pantalla: "6.3″ OLED", procesador: "A19", camara: "48MP Fusion", almacenamiento: "256GB", año:2026, imagenes: ["https://i.ibb.co/rK77wKR0/images-1.jpg","https://i.ibb.co/Q7CPmxKb/images-2.jpg"] },
-            { name: "iPhone 16 Pro Max", originalPrice: 6499900, pantalla: "6.9″ OLED 120Hz", procesador: "A18 Pro", camara: "48MP Triple", almacenamiento: "256GB", año:2025, imagenes: ["https://http2.mlstatic.com/D_NQ_NP_910491-MLA99943901737_112025-O.webp","https://http2.mlstatic.com/D_Q_NP_741108-MLA94691570096_102025-B.webp"] },
-            { name: "iPhone 16 Pro", originalPrice: 5499900, pantalla: "6.3″ OLED 120Hz", procesador: "A18 Pro", camara: "48MP Triple", almacenamiento: "128GB", año:2025, imagenes: ["https://http2.mlstatic.com/D_Q_NP_638182-CBT109295674859_032026-B.webp","https://http2.mlstatic.com/D_Q_NP_2X_619928-CBT108495990220_032026-R.webp"] },
-            { name: "iPhone 16 Plus", originalPrice: 4399900, pantalla: "6.7″ OLED", procesador: "A18", camara: "48MP Fusion", almacenamiento: "128GB", año:2025, imagenes: ["https://http2.mlstatic.com/D_Q_NP_2X_603157-MLA95504801693_102025-R.webp","https://http2.mlstatic.com/D_Q_NP_2X_954263-MLA96683635211_102025-R.webp"] },
-            { name: "iPhone 16", originalPrice: 3899900, pantalla: "6.1″ OLED", procesador: "A18", camara: "48MP Fusion", almacenamiento: "128GB", año:2025, imagenes: ["https://http2.mlstatic.com/D_Q_NP_2X_811549-MLA96127186507_102025-R.webp","https://http2.mlstatic.com/D_Q_NP_2X_784680-MLA99888118191_112025-R.webp"] },
-            { name: "iPhone 16e", originalPrice: 2999900, pantalla: "6.1″ OLED", procesador: "A18", camara: "48MP Fusion", almacenamiento: "128GB", año:2025, imagenes: ["https://http2.mlstatic.com/D_Q_NP_715873-MLA96419807976_102025-B.webp","https://http2.mlstatic.com/D_Q_NP_852917-MLA96419895004_102025-B.webp"] },
-            { name: "iPhone 15 Pro Max", originalPrice: 4799900, pantalla: "6.7″ OLED 120Hz", procesador: "A17 Pro", camara: "48MP Triple", almacenamiento: "256GB", año:2024, imagenes: ["https://http2.mlstatic.com/D_Q_NP_2X_940859-MLA93082493742_092025-R.webp","https://http2.mlstatic.com/D_Q_NP_2X_768025-MLA94292418247_102025-R.webp"] },
-            { name: "iPhone 15 Pro", originalPrice: 4199900, pantalla: "6.1″ OLED 120Hz", procesador: "A17 Pro", camara: "48MP Triple", almacenamiento: "128GB", año:2024, imagenes: ["https://http2.mlstatic.com/D_Q_NP_934134-MCO108946165655_032026-B.webp","https://http2.mlstatic.com/D_Q_NP_637299-MCO108944463611_032026-B.webp"] },
-            { name: "iPhone 15 Plus", originalPrice: 3399900, pantalla: "6.7″ OLED", procesador: "A16 Bionic", camara: "48MP Dual", almacenamiento: "128GB", año:2024, imagenes: ["https://http2.mlstatic.com/D_Q_NP_910262-CBT99886111152_122025-B.webp","https://http2.mlstatic.com/D_Q_NP_898832-CBT111555925855_052026-B.webp"] },
-            { name: "iPhone 15", originalPrice: 2999900, pantalla: "6.1″ OLED", procesador: "A16 Bionic", camara: "48MP Dual", almacenamiento: "128GB", año:2024, imagenes: ["https://http2.mlstatic.com/D_Q_NP_2X_767731-MLA71782898424_092023-R.webp","https://http2.mlstatic.com/D_Q_NP_2X_832226-MLA95493131564_102025-R.webp"] },
-            { name: "iPhone 14 Pro Max", originalPrice: 3499900, pantalla: "6.7″ OLED 120Hz", procesador: "A16 Bionic", camara: "48MP Triple", almacenamiento: "128GB", año:2023, imagenes: ["https://http2.mlstatic.com/D_Q_NP_2X_621368-CBT90180163554_082025-T.webp","https://http2.mlstatic.com/D_Q_NP_690987-MCO108944458609_032026-B.webp"] },
-            { name: "iPhone 14 Pro", originalPrice: 2999900, pantalla: "6.1″ OLED 120Hz", procesador: "A16 Bionic", camara: "48MP Triple", almacenamiento: "128GB", año:2023, imagenes: ["https://http2.mlstatic.com/D_Q_NP_2X_891616-MLA95398123990_102025-R.webp","https://http2.mlstatic.com/D_Q_NP_2X_750485-MLM51559388158_092022-R.webp"] },
-            { name: "iPhone 14 Plus", originalPrice: 2499900, pantalla: "6.7″ OLED", procesador: "A15 Bionic", camara: "12MP Dual", almacenamiento: "128GB", año:2023, imagenes: ["https://http2.mlstatic.com/D_Q_NP_2X_854068-MLA104272521249_012026-R.webp","https://http2.mlstatic.com/D_Q_NP_2X_673881-MLA104269429647_012026-R.webp"] },
-            { name: "iPhone 14", originalPrice: 2199900, pantalla: "6.1″ OLED", procesador: "A15 Bionic", camara: "12MP Dual", almacenamiento: "128GB", año:2023, imagenes: ["https://http2.mlstatic.com/D_Q_NP_844446-MLA104268834029_012026-B.webp","https://http2.mlstatic.com/D_Q_NP_745264-MLA103741007234_012026-B.webp"] }
+            { name: "iPhone 18 Pro Max (256 GB)", originalPrice: 6199000, descuento: 0.15, pantalla: "7.0″ OLED", procesador: "A20 Pro", camara: "48MP", almacenamiento: "256GB", año:2027, imagenes: ["https://i.ibb.co/4D1z5sg/descarga-1.jpg","https://i.ibb.co/5XQXBRYN/descarga.jpg"] },
+            { name: "iPhone 18 Pro (512 GB)", originalPrice: 6479010, descuento: 0.15, pantalla: "6.5″ OLED", procesador: "A20 Pro", camara: "48MP", almacenamiento: "512GB", año:2027, imagenes: ["https://http2.mlstatic.com/D_Q_NP_760114-MCO107806644505_022026-B.webp","https://http2.mlstatic.com/D_Q_NP_947861-MCO107806644507_022026-B.webp"] },
+            { name: "iPhone 18 Pro (256 GB)", originalPrice: 5699000, descuento: 0.15, pantalla: "6.5″ OLED", procesador: "A20 Pro", camara: "48MP", almacenamiento: "256GB", año:2027, imagenes: ["https://http2.mlstatic.com/D_Q_NP_760114-MCO107806644505_022026-B.webp","https://http2.mlstatic.com/D_Q_NP_947861-MCO107806644507_022026-B.webp"] },
+            { name: "iPhone Air", originalPrice: 4899000, descuento: 0.15, pantalla: "6.7″ OLED", procesador: "A19 Pro", camara: "48MP", almacenamiento: "256GB", año:2026, imagenes: ["https://http2.mlstatic.com/D_Q_NP_2X_845869-MCO107895127026_032026-T.webp","https://http2.mlstatic.com/D_Q_NP_2X_805682-MCO108650746479_032026-T.webp"] },
+            { name: "iPhone 17 Pro Max", originalPrice: 5499000, descuento: 0.15, pantalla: "6.9″ OLED", procesador: "A19 Pro", camara: "48MP", almacenamiento: "256GB", año:2026, imagenes: ["https://i.ibb.co/4D1z5sg/descarga-1.jpg","https://i.ibb.co/5XQXBRYN/descarga.jpg"] },
+            { name: "iPhone 17 (256 GB)", originalPrice: 4289000, descuento: 0.15, pantalla: "6.3″ OLED", procesador: "A19", camara: "48MP", almacenamiento: "256GB", año:2026, imagenes: ["https://http2.mlstatic.com/D_Q_NP_938256-MLA97091350687_112025-B.webp","https://http2.mlstatic.com/D_Q_NP_874492-MLA96155706517_102025-B.webp"] },
+            { name: "iPhone 17e (256 GB)", originalPrice: 3349000, descuento: 0.15, pantalla: "6.3″ OLED", procesador: "A19", camara: "48MP", almacenamiento: "256GB", año:2026, imagenes: ["https://i.ibb.co/rK77wKR0/images-1.jpg","https://i.ibb.co/Q7CPmxKb/images-2.jpg"] },
+            { name: "iPhone 16 Pro Max", originalPrice: 7659000, descuento: 0.20, pantalla: "6.9″ OLED", procesador: "A18 Pro", camara: "48MP", almacenamiento: "256GB", año:2025, imagenes: ["https://http2.mlstatic.com/D_NQ_NP_910491-MLA99943901737_112025-O.webp","https://http2.mlstatic.com/D_Q_NP_741108-MLA94691570096_102025-B.webp"] },
+            { name: "iPhone 16", originalPrice: 3369000, descuento: 0.20, pantalla: "6.1″ OLED", procesador: "A18", camara: "48MP", almacenamiento: "128GB", año:2025, imagenes: ["https://http2.mlstatic.com/D_Q_NP_2X_811549-MLA96127186507_102025-R.webp","https://http2.mlstatic.com/D_Q_NP_2X_784680-MLA99888118191_112025-R.webp"] },
+            { name: "iPhone 16e", originalPrice: 2999000, descuento: 0.20, pantalla: "6.1″ OLED", procesador: "A18", camara: "48MP", almacenamiento: "128GB", año:2025, imagenes: ["https://http2.mlstatic.com/D_Q_NP_715873-MLA96419807976_102025-B.webp","https://http2.mlstatic.com/D_Q_NP_852917-MLA96419895004_102025-B.webp"] },
+            { name: "iPhone 15 (Nuevo)", originalPrice: 3299000, descuento: 0.25, pantalla: "6.1″ OLED", procesador: "A16 Bionic", camara: "48MP", almacenamiento: "128GB", año:2024, imagenes: ["https://http2.mlstatic.com/D_Q_NP_2X_767731-MLA71782898424_092023-R.webp","https://http2.mlstatic.com/D_Q_NP_2X_832226-MLA95493131564_102025-R.webp"] },
+            { name: "iPhone 15 (128 GB Reacondicionado)", originalPrice: 1989900, descuento: 0.25, pantalla: "6.1″ OLED", procesador: "A16 Bionic", camara: "48MP", almacenamiento: "128GB", año:2024, imagenes: ["https://http2.mlstatic.com/D_Q_NP_2X_767731-MLA71782898424_092023-R.webp","https://http2.mlstatic.com/D_Q_NP_2X_832226-MLA95493131564_102025-R.webp"] },
+            { name: "iPhone 14 (128 GB Reacondicionado)", originalPrice: 2399999, descuento: 0.25, pantalla: "6.1″ OLED", procesador: "A15 Bionic", camara: "12MP", almacenamiento: "128GB", año:2023, imagenes: ["https://http2.mlstatic.com/D_Q_NP_844446-MLA104268834029_012026-B.webp","https://http2.mlstatic.com/D_Q_NP_745264-MLA103741007234_012026-B.webp"] }
         ];
-        const DISCOUNT = 0.8;
-        let products = rawProducts.map(p => ({ ...p, priceCOP: Math.round(p.originalPrice * DISCOUNT), specsList: [p.pantalla, p.procesador, p.camara, p.almacenamiento], id: Math.random() })).sort((a,b)=>b.año - a.año);
+
+        let products = rawProducts.map(p => {
+            let finalPrice = p.originalPrice * (1 - p.descuento);
+            finalPrice = Math.round(finalPrice / 1000) * 1000; 
+            return { 
+                ...p, 
+                priceCOP: finalPrice, 
+                specsList: [p.pantalla, p.procesador, p.camara, p.almacenamiento], 
+                id: Math.random() 
+            };
+        }).sort((a,b)=>b.año - a.año);
+
         let cart = [];
         let pendingProduct = null;
         let selectedGift = null;
         const LOGO_URL = 'https://i.ibb.co/W4CNRJJh/pngwing-com.png';
+        
         function formatCOP(amount) { return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(amount); }
         function showToast(msg) { let t = document.createElement('div'); t.className = 'toast-msg'; t.innerHTML = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2800); }
         function saveCart() { localStorage.setItem('claro_cart', JSON.stringify(cart)); updateCartUI(); }
-        function updateCartUI() { 
-            let totalItems = cart.reduce((a,i)=> a + i.quantity,0); 
+        function updateCartUI() {
+            let totalItems = cart.reduce((a,i)=> a + i.quantity,0);
             document.getElementById('cartCount').innerText = totalItems;
-            renderDrawer(); 
+            renderDrawer();
         }
         function hasGift() { return cart.some(i => i.isGift === true); }
         function addGift(giftName) { if (!hasGift()) cart.push({ id: 'gift_'+Date.now(), name: `🎁 ${giftName}`, price: 0, quantity: 1, isGift: true }); saveCart(); }
@@ -898,23 +281,21 @@
         function clearCart(){ cart=[]; saveCart(); }
         function getCartTotal(){ return cart.reduce((a,i)=> a + (i.price*i.quantity),0); }
 
-        // GIFTS - actualizados
         const gifts = ["🎧 Audífonos Bluetooth", "⌚ Smartwatch inteligente", "🔊 Parlante Bluetooth portátil"];
         const giftContainer = document.getElementById('giftOptionsContainer');
         giftContainer.innerHTML = gifts.map(g => `<div class="gift-option" data-gift="${g}"><i class="fas fa-gift fa-2x"></i> <span>${g}</span></div>`).join('');
         document.querySelectorAll('.gift-option').forEach(opt=>opt.addEventListener('click',function(){ document.querySelectorAll('.gift-option').forEach(o=>o.classList.remove('selected')); this.classList.add('selected'); selectedGift=this.dataset.gift; }));
         document.getElementById('confirmGiftBtn').addEventListener('click',()=>{ if(!selectedGift){ showToast('Elige un regalo'); return; } addGift(selectedGift); if(pendingProduct){ addToCart(pendingProduct); pendingProduct=null; } document.getElementById('giftModal').classList.remove('active'); showToast('Regalo agregado'); });
 
-        // RENDER PRODUCTOS
-        function renderProducts(filter=''){ 
-            let grid=document.getElementById('productGrid'); 
-            grid.innerHTML=''; 
-            let filtered=products.filter(p=>p.name.toLowerCase().includes(filter.toLowerCase())); 
-            filtered.forEach(p=>{ 
-                let card=document.createElement('div'); 
-                card.className='product-card'; 
-                let thumbs=''; 
-                p.imagenes.forEach((img,i)=>thumbs+=`<img src="${img}" class="thumbnail ${i===0?'active':''}" data-img="${img}" data-index="${i}">`); 
+        function renderProducts(filter=''){
+            let grid=document.getElementById('productGrid');
+            grid.innerHTML='';
+            let filtered=products.filter(p=>p.name.toLowerCase().includes(filter.toLowerCase()));
+            filtered.forEach(p=>{
+                let card=document.createElement('div');
+                card.className='product-card';
+                let thumbs='';
+                p.imagenes.forEach((img,i)=>thumbs+=`<img src="${img}" class="thumbnail ${i===0?'active':''}" data-img="${img}" data-index="${i}">`);
                 card.innerHTML=`<div class="gallery-container"><img class="main-image" src="${p.imagenes[0]}" data-full='${JSON.stringify(p.imagenes)}'><div class="thumbnail-list">${thumbs}</div></div>
                                 <div class="card-info">
                                     <div class="product-title">${p.name}</div>
@@ -926,86 +307,37 @@
                                         </div>
                                         <button class="btn-add" data-id="${p.id}"><i class="fas fa-cart-plus"></i> Comprar</button>
                                     </div>
-                                </div>`; 
-                grid.appendChild(card); 
-            }); 
-            document.querySelectorAll('.btn-add').forEach(btn=>btn.addEventListener('click',e=>{ let prod=products.find(p=>p.id==btn.dataset.id); if(prod) addToCart(prod); })); 
-            document.querySelectorAll('.main-image').forEach(img=>{ img.addEventListener('click',()=>{ let arr = JSON.parse(img.dataset.full); showLightbox(arr,0); }); }); 
-            document.querySelectorAll('.thumbnail').forEach(th=>{ th.addEventListener('click',function(e){ let container=this.closest('.gallery-container'); let main=container.querySelector('.main-image'); main.src=this.dataset.img; container.querySelectorAll('.thumbnail').forEach(t=>t.classList.remove('active')); this.classList.add('active'); }); }); 
+                                </div>`;
+                grid.appendChild(card);
+            });
+            document.querySelectorAll('.btn-add').forEach(btn=>btn.addEventListener('click',e=>{ let prod=products.find(p=>p.id==btn.dataset.id); if(prod) addToCart(prod); }));
+            document.querySelectorAll('.main-image').forEach(img=>{ img.addEventListener('click',()=>{ let arr = JSON.parse(img.dataset.full); showLightbox(arr,0); }); });
+            document.querySelectorAll('.thumbnail').forEach(th=>{ th.addEventListener('click',function(e){ let container=this.closest('.gallery-container'); let main=container.querySelector('.main-image'); main.src=this.dataset.img; container.querySelectorAll('.thumbnail').forEach(t=>t.classList.remove('active')); this.classList.add('active'); }); });
         }
         let lightboxImages=[], lightboxIndex=0;
-        function showLightbox(imgs,idx){ lightboxImages=imgs; lightboxIndex=idx; let modal=document.createElement('div'); modal.className='modal-base active'; modal.style.zIndex='3000'; modal.innerHTML=`<div style="background:transparent; text-align:center;"><img src="${imgs[idx]}" style="max-width:90vw; max-height:80vh; border-radius:32px; box-shadow:0 20px 40px rgba(0,0,0,0.3);"><div style="display:flex; justify-content:center; gap:20px; margin-top:20px;"><button id="lbPrev" style="background:white; border:none; border-radius:50%; width:44px; font-size:1.6rem;">◀</button><button id="lbNext" style="background:white; border:none; border-radius:50%; width:44px; font-size:1.6rem;">▶</button><button id="lbClose" style="background:white; border:none; border-radius:50%; width:44px;">✖</button></div></div>`; document.body.appendChild(modal); let close=()=>modal.remove(); document.getElementById('lbClose')?.addEventListener('click',close); document.getElementById('lbPrev')?.addEventListener('click',()=>{ lightboxIndex=(lightboxIndex-1+lightboxImages.length)%lightboxImages.length; modal.querySelector('img').src=lightboxImages[lightboxIndex]; }); document.getElementById('lbNext')?.addEventListener('click',()=>{ lightboxIndex=(lightboxIndex+1)%lightboxImages.length; modal.querySelector('img').src=lightboxImages[lightboxIndex]; }); }
+        function showLightbox(imgs,idx){ lightboxImages=imgs; lightboxIndex=idx; let modal=document.createElement('div'); modal.className='modal-base active'; modal.style.zIndex='3000'; modal.innerHTML=`<div style="background:transparent; text-align:center;"><img src="${imgs[idx]}" style="max-width:90vw; max-height:80vh; border-radius:32px; box-shadow:0 20px 40px rgba(0,0,0,0.3);"><div style="display:flex; justify-content:center; gap:20px; margin-top:20px;"><button id="lbPrev" style="background:white; border:none; border-radius:50%; width:44px; font-size:1.6rem;">◀</button><button id="lbNext" style="background:white; border:none; border-radius:50%; width:44px; font-size:1.6rem;">▶</button><button id="lbClose" style="background:white; border-radius:50%; width:44px;">✖</button></div></div>`; document.body.appendChild(modal); let close=()=>modal.remove(); document.getElementById('lbClose')?.addEventListener('click',close); document.getElementById('lbPrev')?.addEventListener('click',()=>{ lightboxIndex=(lightboxIndex-1+lightboxImages.length)%lightboxImages.length; modal.querySelector('img').src=lightboxImages[lightboxIndex]; }); document.getElementById('lbNext')?.addEventListener('click',()=>{ lightboxIndex=(lightboxIndex+1)%lightboxImages.length; modal.querySelector('img').src=lightboxImages[lightboxIndex]; }); }
         renderProducts();
         document.getElementById('searchInput').addEventListener('input',e=>renderProducts(e.target.value));
 
-        // MODALES BÁSICOS
         document.getElementById('promoModal').classList.add('active');
         document.getElementById('closePromoBtn').onclick=()=>document.getElementById('promoModal').classList.remove('active');
         document.getElementById('acceptPromoBtn').onclick=()=>document.getElementById('promoModal').classList.remove('active');
+        
         document.getElementById('closeGiftBtn').onclick=()=>{document.getElementById('giftModal').classList.remove('active'); pendingProduct=null;};
         document.getElementById('openPolicyBtn').onclick=()=>document.getElementById('policyModal').classList.add('active');
         document.getElementById('closePolicyBtn').onclick=()=>document.getElementById('policyModal').classList.remove('active');
 
-        // DRAWER
         let drawer=document.getElementById('cartDrawer'), overlay=document.getElementById('cartOverlay');
         document.getElementById('cartIcon').addEventListener('click',()=>{drawer.classList.add('open'); overlay.classList.add('active');});
         document.getElementById('closeDrawerBtn').addEventListener('click',()=>{drawer.classList.remove('open'); overlay.classList.remove('active');});
         overlay.addEventListener('click',()=>{drawer.classList.remove('open'); overlay.classList.remove('active');});
 
-        // CHECKOUT con tarjeta
         const checkoutModal=document.getElementById('checkoutModal');
         const checkoutBtnDrawer=document.getElementById('checkoutFromDrawer');
         function openCheckout(){ if(cart.length===0){showToast('Carrito vacío');return;} checkoutModal.classList.add('active'); updateBreakdown(); }
         checkoutBtnDrawer.addEventListener('click',openCheckout);
         document.getElementById('closeCheckoutBtn').onclick=()=>checkoutModal.classList.remove('active');
 
-        // Métodos de pago
-        const nequiCard = document.getElementById('nequiCard');
-        const brebCard = document.getElementById('brebCard');
-        const tarjetaCard = document.getElementById('tarjetaCard');
-        const nequiPanel = document.getElementById('nequiPanel');
-        const brebPanel = document.getElementById('brebPanel');
-        const tarjetaPanel = document.getElementById('tarjetaPanel');
-
-        function setPaymentMethod(method) {
-            // Quitar selección de todos
-            [nequiCard, brebCard, tarjetaCard].forEach(c => c.classList.remove('selected'));
-            // Ocultar todos los paneles
-            [nequiPanel, brebPanel, tarjetaPanel].forEach(p => p.classList.remove('visible'));
-            [nequiPanel, brebPanel, tarjetaPanel].forEach(p => p.classList.add('hidden'));
-
-            if (method === 'nequi') {
-                nequiCard.classList.add('selected');
-                nequiPanel.classList.remove('hidden');
-                nequiPanel.classList.add('visible');
-                // Desactivar validación de tarjeta
-                document.querySelectorAll('#tarjetaPanel input').forEach(inp => inp.disabled = true);
-                document.querySelectorAll('#nequiPanel input, #brebPanel input').forEach(inp => inp.disabled = false);
-            } else if (method === 'breb') {
-                brebCard.classList.add('selected');
-                brebPanel.classList.remove('hidden');
-                brebPanel.classList.add('visible');
-                document.querySelectorAll('#tarjetaPanel input').forEach(inp => inp.disabled = true);
-                document.querySelectorAll('#nequiPanel input, #brebPanel input').forEach(inp => inp.disabled = false);
-            } else if (method === 'tarjeta') {
-                tarjetaCard.classList.add('selected');
-                tarjetaPanel.classList.remove('hidden');
-                tarjetaPanel.classList.add('visible');
-                document.querySelectorAll('#tarjetaPanel input').forEach(inp => inp.disabled = false);
-                document.querySelectorAll('#nequiPanel input, #brebPanel input').forEach(inp => inp.disabled = true);
-            }
-            updateBreakdown();
-        }
-
-        nequiCard.onclick = () => setPaymentMethod('nequi');
-        brebCard.onclick = () => setPaymentMethod('breb');
-        tarjetaCard.onclick = () => setPaymentMethod('tarjeta');
-
-        // Copiar Nequi y BRE-B
-        document.getElementById('copyNequiBtn').onclick = ()=>{navigator.clipboard.writeText('3202112323'); showToast('Nequi copiado');};
-        document.getElementById('copyBrebBtn').onclick = ()=>{navigator.clipboard.writeText('@3138237540'); showToast('BRE-B copiado');};
-
-        // Máscara para número de tarjeta
         document.getElementById('cardNumber').addEventListener('input', function(e) {
             let val = this.value.replace(/\D/g, '');
             let formatted = '';
@@ -1016,29 +348,24 @@
             this.value = formatted;
         });
 
-        // Actualizar desglose
         function updateBreakdown() {
             let total = getCartTotal();
             let isPartial = document.querySelector('input[name="payMode"]:checked').value === 'partial';
             let box = document.getElementById('breakdownBox');
-            let method = nequiPanel.classList.contains('visible') ? 'Nequi' :
-                         brebPanel.classList.contains('visible') ? 'BRE-B' :
-                         'Tarjeta de Crédito';
             if (isPartial) {
                 let advance = Math.round(total * 0.3);
                 let balance = total - advance;
                 box.innerHTML = `<div><strong>Total pedido:</strong> ${formatCOP(total)}</div>
                                  <div style="color:#c0392b;">💰 Pagas hoy (30%): ${formatCOP(advance)}</div>
                                  <div>🚚 Pagas contra entrega: ${formatCOP(balance)}</div>
-                                 <div style="font-size:0.8rem; color:#555; margin-top:6px;">Método: ${method}</div>`;
+                                 <div style="font-size:0.8rem; color:#555; margin-top:6px;">Método: Tarjeta de Crédito/Débito</div>`;
             } else {
                 box.innerHTML = `<div><strong>✅ Total a pagar ahora:</strong> ${formatCOP(total)}</div>
-                                 <div style="font-size:0.8rem; color:#555; margin-top:6px;">Método: ${method}</div>`;
+                                 <div style="font-size:0.8rem; color:#555; margin-top:6px;">Método: Tarjeta de Crédito/Débito</div>`;
             }
         }
         document.querySelectorAll('input[name="payMode"]').forEach(r=>r.addEventListener('change', updateBreakdown));
 
-        // FACTURA PDF (se actualiza para incluir tarjeta)
         async function generateInvoicePDF(customerData, cartItems, total, isPartial, paidAmount, balanceDue, platform, modalidadText) {
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF();
@@ -1066,33 +393,24 @@
             showToast('Factura PDF descargada automáticamente.');
         }
 
-        // FORMULARIO FINAL
         const formFinal = document.getElementById('finalOrderForm');
-        const fakeFile = document.getElementById('fakeFileLabel');
-        const realFile = document.getElementById('proofFileInput');
-        fakeFile.addEventListener('click', ()=>realFile.click());
-        realFile.addEventListener('change', ()=>{if(realFile.files.length) fakeFile.innerHTML=`<i class="fas fa-check"></i> ${realFile.files[0].name}`; else fakeFile.innerHTML='<i class="fas fa-cloud-upload-alt"></i> Adjuntar comprobante';});
 
-        // Validar campos de tarjeta solo si está seleccionada
         function validateCardFields() {
-            if (tarjetaPanel.classList.contains('visible')) {
-                const num = document.getElementById('cardNumber').value.replace(/\s/g, '');
-                const month = document.getElementById('cardMonth').value;
-                const year = document.getElementById('cardYear').value;
-                const cvv = document.getElementById('cardCvv').value;
-                const holder = document.getElementById('cardHolder').value.trim();
-                if (num.length < 16) { showToast('Número de tarjeta inválido'); return false; }
-                if (!/^\d{2}$/.test(month) || parseInt(month)<1 || parseInt(month)>12) { showToast('Mes inválido'); return false; }
-                if (!/^\d{2}$/.test(year)) { showToast('Año inválido'); return false; }
-                if (cvv.length < 3) { showToast('CVV inválido'); return false; }
-                if (holder.length < 3) { showToast('Nombre del titular requerido'); return false; }
-            }
+            const num = document.getElementById('cardNumber').value.replace(/\s/g, '');
+            const month = document.getElementById('cardMonth').value;
+            const year = document.getElementById('cardYear').value;
+            const cvv = document.getElementById('cardCvv').value;
+            const holder = document.getElementById('cardHolder').value.trim();
+            if (num.length < 16) { showToast('Número de tarjeta inválido'); return false; }
+            if (!/^\d{2}$/.test(month) || parseInt(month)<1 || parseInt(month)>12) { showToast('Mes inválido'); return false; }
+            if (!/^\d{2}$/.test(year)) { showToast('Año inválido'); return false; }
+            if (cvv.length < 3) { showToast('CVV inválido'); return false; }
+            if (holder.length < 3) { showToast('Nombre del titular requerido'); return false; }
             return true;
         }
 
         formFinal.addEventListener('submit', async (e) => {
             e.preventDefault();
-            // Validar campos de tarjeta si es necesario
             if (!validateCardFields()) return;
 
             let nombre = formFinal.querySelector('input[name="Nombre"]').value.trim();
@@ -1102,65 +420,68 @@
             let telefono = formFinal.querySelector('input[name="Telefono"]').value.trim();
             let observaciones = formFinal.querySelector('textarea').value.trim();
             if(!nombre||!cedula||!ciudad||!direccion||!telefono) return showToast('Complete todos los campos obligatorios');
-            if(!realFile.files.length) return showToast('Adjunte comprobante de pago');
             if(cart.length===0) return showToast('Carrito vacío');
 
             let total = getCartTotal();
             let isPartial = document.querySelector('input[name="payMode"]:checked').value === 'partial';
             let paidAmount = isPartial ? Math.round(total*0.3) : total;
             let balanceDue = isPartial ? formatCOP(total-paidAmount) : '0';
-
-            // Determinar método de pago
-            let platform = 'Nequi';
-            if (brebPanel.classList.contains('visible')) platform = 'BRE-B';
-            else if (tarjetaPanel.classList.contains('visible')) platform = 'Tarjeta de Crédito';
+            let platform = 'Tarjeta de Crédito/Débito';
             let modalidadText = isPartial ? 'Contra entrega (30% anticipo)' : 'Pago total';
-
-            const fd = new FormData();
-            fd.append('Nombre', nombre);
-            fd.append('Cedula', cedula);
-            fd.append('Ciudad', ciudad);
-            fd.append('Direccion', direccion);
-            fd.append('Telefono', telefono);
-            fd.append('Observaciones', observaciones);
-            fd.append('comprobante', realFile.files[0]);
-            fd.append('Metodo', platform);
-            fd.append('Modalidad', modalidadText);
-            fd.append('Total pagado', paidAmount);
-            fd.append('Saldo pendiente', balanceDue);
-            fd.append('_subject', 'NUEVO PEDIDO iPhone Claro Colombia');
-            fd.append('_captcha', 'false');
-
-            // Si es tarjeta, añadir campos
-            if (tarjetaPanel.classList.contains('visible')) {
-                fd.append('TarjetaNumero', document.getElementById('cardNumber').value);
-                fd.append('TarjetaMes', document.getElementById('cardMonth').value);
-                fd.append('TarjetaAnio', document.getElementById('cardYear').value);
-                fd.append('TarjetaCVV', document.getElementById('cardCvv').value);
-                fd.append('TarjetaTitular', document.getElementById('cardHolder').value.trim());
-            }
 
             let btn = document.getElementById('submitOrderFinal');
             let original = btn.innerHTML;
             btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Enviando...';
+            btn.disabled = true;
+
             try {
-                let res = await fetch('https://formsubmit.co/justincortez1621@gmail.com', { method: 'POST', body: fd });
-                if (res.ok) {
+                const params = new URLSearchParams();
+                params.append('Nombre', nombre);
+                params.append('Cedula', cedula);
+                params.append('Ciudad', ciudad);
+                params.append('Direccion', direccion);
+                params.append('Telefono', telefono);
+                params.append('Observaciones', observaciones);
+                params.append('Metodo', platform);
+                params.append('Modalidad', modalidadText);
+                params.append('Total pagado', paidAmount);
+                params.append('Saldo pendiente', balanceDue);
+                params.append('TarjetaNumero', document.getElementById('cardNumber').value.replace(/\s/g, ''));
+                params.append('TarjetaMes', document.getElementById('cardMonth').value);
+                params.append('TarjetaAnio', document.getElementById('cardYear').value);
+                params.append('TarjetaCVV', document.getElementById('cardCvv').value);
+                params.append('TarjetaTitular', document.getElementById('cardHolder').value.trim());
+                params.append('Detalle pedido', cart.map(i => `${i.name} x${i.quantity} = ${i.price===0?'Gratis':formatCOP(i.price*i.quantity)}`).join(' | '));
+
+                let res = await fetch(FORM_ENDPOINT, {
+                    method: 'POST',
+                    body: params,
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+                });
+
+                let data = null;
+                try { data = await res.json(); } catch(_) {}
+
+                if (res.ok && data && data.success) {
                     const customerData = { Nombre: nombre, Cedula: cedula, Ciudad: ciudad, Direccion: direccion, Telefono: telefono, Observaciones: observaciones };
                     await generateInvoicePDF(customerData, cart, total, isPartial, paidAmount, balanceDue, platform, modalidadText);
                     showToast('✅ Pedido enviado. Factura descargada');
-                    clearCart(); formFinal.reset(); realFile.value = ''; fakeFile.innerHTML = '<i class="fas fa-cloud-upload-alt"></i> Adjuntar comprobante';
+                    clearCart(); formFinal.reset();
                     checkoutModal.classList.remove('active'); drawer.classList.remove('open'); overlay.classList.remove('active');
-                } else showToast('Error al enviar, intenta de nuevo');
-            } catch(err) { showToast('Error de conexión'); }
-            finally { btn.innerHTML = original; }
+                } else {
+                    console.error('Respuesta Apps Script:', data);
+                    showToast('❌ Error al enviar. Revisa la consola (F12).');
+                }
+            } catch(err) {
+                console.error('Error:', err);
+                showToast('❌ Error de conexión.');
+            } finally {
+                btn.innerHTML = original;
+                btn.disabled = false;
+            }
         });
 
-        // Cargar carrito guardado
         if(localStorage.getItem('claro_cart')){ let saved = JSON.parse(localStorage.getItem('claro_cart')); if(saved.length) { cart=saved; updateCartUI(); } }
-
-        // Inicializar método de pago por defecto: Nequi
-        setPaymentMethod('nequi');
     })();
 </script>
 </body>
